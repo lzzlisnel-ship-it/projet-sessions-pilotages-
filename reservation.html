@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Réservation – Circuit du Mans</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: url('https://cdn.pixabay.com/photo/2017/09/26/12/40/race-2780784_1280.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+    padding: 20px;
+    text-align: center;
+}
+body::before {
+    content:""; position: fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(255,255,255,0.85); z-index: -1;
+}
+h1 { margin-bottom: 20px; }
+form {
+    background: white; max-width: 400px; margin: 0 auto; padding: 25px;
+    border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); text-align: left;
+}
+label { display: block; margin-top: 15px; }
+input { width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+#totalDisplay { font-weight: bold; margin-top: 15px; font-size: 1.1em; }
+button { margin-top: 20px; width: 100%; background: #ff4b4b; color: white; padding: 12px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+button:hover { background: #e03e3e; }
+</style>
+</head>
+<body>
+<script>
+if(localStorage.getItem("isLoggedIn") !== "true"){ window.location.href = "login.html"; }
+</script>
+
+<h1>Formulaire de Réservation</h1>
+
+<form id="reservationForm">
+    <label for="nom">Nom :</label>
+    <input type="text" id="nom" required>
+
+    <label for="voiture">Voiture :</label>
+    <input type="text" id="voiture" readonly>
+
+    <label for="tours">Nombre de tours :</label>
+    <input type="number" id="tours" min="1" value="1" required>
+
+    <p id="totalDisplay">Total : 0 €</p>
+
+    <button type="submit">Confirmer la réservation</button>
+</form>
+
+<script>
+const prixTour = parseFloat(localStorage.getItem("prixTour")) || 0;
+const voiture = localStorage.getItem("voiture") || "";
+document.getElementById("voiture").value = voiture;
+
+const toursInput = document.getElementById("tours");
+const totalDisplay = document.getElementById("totalDisplay");
+
+function updateTotal() {
+    const tours = parseInt(toursInput.value) || 0;
+    const total = (prixTour * tours).toFixed(2);
+    totalDisplay.textContent = `Total : ${total} €`;
+}
+toursInput.addEventListener('input', updateTotal);
+updateTotal();
+
+document.getElementById("reservationForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const nom = document.getElementById("nom").value.trim();
+    const tours = parseInt(document.getElementById("tours").value);
+    if(!nom || tours <= 0){ alert("Veuillez remplir tous les champs correctement."); return; }
+    const total = (prixTour * tours).toFixed(2);
+    localStorage.setItem("nom", nom);
+    localStorage.setItem("voiture", voiture);
+    localStorage.setItem("tours", tours);
+    localStorage.setItem("total", total);
+    window.location.href = "confirmation.html";
+});
+</script>
+</body>
+</html>

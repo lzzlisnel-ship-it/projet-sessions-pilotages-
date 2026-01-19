@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Pilotage – Circuit du Mans</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: url('https://cdn.pixabay.com/photo/2017/09/26/12/40/race-2780784_1280.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+    margin: 0;
+    padding-bottom: 50px;
+}
+body::before {
+    content:"";
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(255,255,255,0.85); z-index: -1;
+}
+header { background: #111; color: white; text-align: center; padding: 30px; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; }
+header h1 { font-size: 2em; margin-bottom: 10px; }
+header p { font-size: 1.1em; }
+
+.voitures { display: flex; flex-wrap: wrap; justify-content: center; margin: 30px 10px; gap: 20px; }
+
+.carte {
+    background: white; width: 280px; border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2); text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer;
+}
+.carte:hover { transform: translateY(-10px) scale(1.05); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+.carte img { width: 100%; height: 160px; object-fit: cover; border-top-left-radius: 12px; border-top-right-radius: 12px; transition: transform 0.3s ease; }
+.carte:hover img { transform: scale(1.05); }
+.carte-content { padding: 15px; text-align: left; }
+.carte-content h3 { margin: 10px 0 5px; font-size: 1.2em; color: #d35400; }
+.carte-content p { margin: 5px 0; font-size: 0.95em; color: #555; }
+.carte-content .prix { font-weight: bold; margin-top: 10px; color: #111; }
+.btn { display: block; margin: 15px auto; background: #ff4b4b; color: white; padding: 12px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; text-align: center; width: 90%; transition: background 0.3s; }
+.btn:hover { background: #e03e3e; }
+
+@media (max-width: 700px) { .voitures { flex-direction: column; align-items: center; } }
+</style>
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("isLoggedIn") !== "true"){ window.location.href = "login.html"; }
+</script>
+
+<header>
+    <h1>Sessions de Pilotage – Circuit du Mans</h1>
+    <p>Bienvenue, <strong id="userCodeDisplay"></strong></p>
+</header>
+
+<div class="voitures">
+    <div class="carte" data-voiture="Ferrari 488 GTB" data-prix="150">
+        <img src="https://" alt="Ferrari 488 GTB">
+        <div class="carte-content">
+            <h3>Ferrari 488 GTB</h3>
+            <p>Supercar italienne, moteur V8, sensations garanties.</p>
+            <p class="prix">150€/tour</p>
+            <a href="reservation.html" class="btn">Réserver</a>
+        </div>
+    </div>
+    <div class="carte" data-voiture="Porsche 911 GT3" data-prix="120">
+        <img src="https://?itok=2Bfviwcv" alt="Porsche 911 GT3">
+        <div class="carte-content">
+            <h3>Porsche 911 GT3</h3>
+            <p>Voiture de sport allemande, maniabilité exceptionnelle.</p>
+            <p class="prix">120€/tour</p>
+            <a href="reservation.html" class="btn">Réserver</a>
+        </div>
+    </div>
+    <div class="carte" data-voiture="Audi R8 V10" data-prix="100">
+        <img src=".jpg" alt="Audi R8 V10">
+        <div class="carte-content">
+            <h3>Audi R8 V10</h3>
+            <p>Supercar allemande avec moteur V10, design élégant.</p>
+            <p class="prix">100€/tour</p>
+            <a href="reservation.html" class="btn">Réserver</a>
+        </div>
+    </div>
+    <div class="carte" data-voiture="Lamborghini Huracan" data-prix="180">
+        <img src="" alt="Lamborghini Huracan">
+        <div class="carte-content">
+            <h3>Lamborghini Huracan</h3>
+            <p>Supercar italienne, moteur V10, accélération fulgurante.</p>
+            <p class="prix">180€/tour</p>
+            <a href="reservation.html" class="btn">Réserver</a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById("userCodeDisplay").textContent = localStorage.getItem("userCode") || "Inconnu";
+
+document.querySelectorAll('.carte .btn').forEach(btn => {
+    btn.addEventListener('click', function(e){
+        e.preventDefault();
+        const carte = this.closest('.carte');
+        const voiture = carte.dataset.voiture;
+        const prix = carte.dataset.prix;
+        localStorage.setItem("voiture", voiture);
+        localStorage.setItem("prixTour", prix);
+        window.location.href = "reservation.html";
+    });
+});
+</script>
+
+</body>
+</html>
